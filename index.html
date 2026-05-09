@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Model Pharma — Your Trusted Pharmacy</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --emerald: #0d6e4f;
+    --emerald-dark: #094d38;
+    --emerald-light: #12916a;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --cream: #faf8f3;
+    --white: #ffffff;
+    --charcoal: #1a1a1a;
+    --gray: #6b7280;
+    --gray-light: #f3f4f6;
+    --border: rgba(0,0,0,0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* ---- NAV ---- */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(250,248,243,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 72px;
+    transition: box-shadow .3s;
+  }
+  nav.scrolled { box-shadow: 0 4px 24px rgba(0,0,0,0.08); }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 12px; text-decoration: none;
+  }
+  .nav-logo-icon {
+    width: 42px; height: 42px;
+    background: var(--emerald);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    color: white; font-size: 18px; font-weight: 700;
+  }
+  .nav-logo-text { display: flex; flex-direction: column; }
+  .nav-logo-text span:first-child {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; font-weight: 700; color: var(--charcoal);
+    line-height: 1;
+  }
+  .nav-logo-text span:last-child {
+    font-size: 10px; font-weight: 500; color: var(--emerald);
+    letter-spacing: 2px; text-transform: uppercase;
+  }
+
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--charcoal);
+    font-size: 14px; font-weight: 500;
+    position: relative; transition: color .2s;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -3px; left: 0;
+    width: 0; height: 1.5px; background: var(--emerald);
+    transition: width .3s;
+  }
+  .nav-links a:hover { color: var(--emerald); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-cta {
+    background: var(--emerald); color: white;
+    padding: 10px 22px; border-radius: 8px;
+    text-decoration: none; font-size: 14px; font-weight: 500;
+    display: flex; align-items: center; gap: 8px;
+    transition: background .2s, transform .15s;
+  }
+  .nav-cta:hover { background: var(--emerald-dark); transform: translateY(-1px); }
+
+  /* ---- HERO ---- */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 120px 5% 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #f0f9f5 0%, var(--cream) 50%, #f5f0e8 100%);
+    z-index: 0;
+  }
+  .hero-pattern {
+    position: absolute; inset: 0; z-index: 0; opacity: 0.04;
+    background-image: radial-gradient(circle, var(--emerald) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  .hero-orb {
+    position: absolute; border-radius: 50%; filter: blur(80px); z-index: 0;
+  }
+  .hero-orb-1 {
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(13,110,79,0.12), transparent);
+    top: -100px; right: -100px;
+  }
+  .hero-orb-2 {
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(201,168,76,0.1), transparent);
+    bottom: -100px; left: 10%;
+  }
+
+  .hero-content { position: relative; z-index: 1; max-width: 580px; }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(13,110,79,0.1); border: 1px solid rgba(13,110,79,0.2);
+    padding: 6px 16px; border-radius: 50px;
+    font-size: 12px; font-weight: 600; color: var(--emerald);
+    letter-spacing: 1px; text-transform: uppercase;
+    margin-bottom: 28px;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-badge-dot {
+    width: 6px; height: 6px; background: var(--emerald);
+    border-radius: 50%; animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: .5; transform: scale(1.3); }
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 6vw, 78px);
+    font-weight: 600; line-height: 1.05;
+    color: var(--charcoal);
+    margin-bottom: 24px;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  .hero h1 em {
+    font-style: italic; color: var(--emerald);
+  }
+
+  .hero p {
+    font-size: 17px; line-height: 1.75; color: var(--gray);
+    margin-bottom: 40px;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .hero-actions {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--emerald); color: white;
+    padding: 16px 32px; border-radius: 12px;
+    text-decoration: none; font-size: 15px; font-weight: 600;
+    transition: all .25s; box-shadow: 0 8px 24px rgba(13,110,79,0.3);
+  }
+  .btn-primary:hover {
+    background: var(--emerald-dark); transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(13,110,79,0.35);
+  }
+
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: white; color: var(--charcoal);
+    padding: 16px 32px; border-radius: 12px;
+    text-decoration: none; font-size: 15px; font-weight: 600;
+    border: 1.5px solid var(--border);
+    transition: all .25s;
+  }
+  .btn-secondary:hover {
+    border-color: var(--emerald); color: var(--emerald);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  }
+
+  .hero-stats {
+    display: flex; gap: 40px; margin-top: 56px; padding-top: 40px;
+    border-top: 1px solid var(--border);
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+  .hero-stat {}
+  .hero-stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px; font-weight: 700; color: var(--charcoal);
+    line-height: 1;
+  }
+  .hero-stat-label {
+    font-size: 12px; color: var(--gray); margin-top: 4px;
+    text-transform: uppercase; letter-spacing: 1px;
+  }
+
+  .hero-visual {
+    position: absolute; right: 5%; top: 50%;
+    transform: translateY(-50%);
+    z-index: 1;
+    animation: fadeLeft 0.8s 0.2s ease both;
+  }
+
+  .hero-card {
+    background: white; border-radius: 24px;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.12);
+    padding: 32px; width: 340px;
+    border: 1px solid var(--border);
+  }
+  .hero-card-header {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 24px;
+  }
+  .hero-card-icon {
+    width: 48px; height: 48px; background: rgba(13,110,79,0.1);
+    border-radius: 12px; display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+  .hero-card-title {
+    font-weight: 600; font-size: 16px;
+  }
+  .hero-card-sub { font-size: 13px; color: var(--gray); }
+  .hero-card-step {
+    display: flex; gap: 14px; align-items: flex-start;
+    padding: 14px 0; border-bottom: 1px solid var(--border);
+  }
+  .hero-card-step:last-child { border-bottom: none; }
+  .step-num {
+    width: 28px; height: 28px; min-width: 28px;
+    background: var(--emerald); color: white;
+    border-radius: 8px; display: flex; align-items: center;
+    justify-content: center; font-size: 12px; font-weight: 700;
+  }
+  .step-text { font-size: 14px; color: var(--gray); line-height: 1.5; }
+  .step-text strong { color: var(--charcoal); display: block; margin-bottom: 2px; }
+
+  /* ---- FLOATING WHATSAPP ---- */
+  .whatsapp-float {
+    position: fixed; bottom: 28px; right: 28px; z-index: 999;
+    width: 60px; height: 60px;
+    background: #25D366; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none; box-shadow: 0 8px 24px rgba(37,211,102,0.4);
+    animation: float 3s ease-in-out infinite;
+    transition: transform .2s;
+  }
+  .whatsapp-float:hover { transform: scale(1.1); }
+  .whatsapp-float svg { width: 30px; height: 30px; fill: white; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+  .whatsapp-float:hover { animation: none; transform: scale(1.1); }
+
+  /* ---- SERVICES ---- */
+  .section {
+    padding: 100px 5%;
+  }
+  .section-header { text-align: center; margin-bottom: 64px; }
+  .section-tag {
+    display: inline-block;
+    font-size: 11px; font-weight: 600; color: var(--emerald);
+    letter-spacing: 2.5px; text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 4vw, 54px);
+    font-weight: 600; line-height: 1.1;
+    color: var(--charcoal);
+  }
+  .section-subtitle {
+    font-size: 17px; color: var(--gray); margin-top: 16px;
+    max-width: 540px; margin-left: auto; margin-right: auto;
+    line-height: 1.7;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+
+  .service-card {
+    background: white; border-radius: 20px;
+    padding: 36px 32px;
+    border: 1px solid var(--border);
+    transition: all .3s;
+    position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--emerald), var(--gold));
+    opacity: 0; transition: opacity .3s;
+  }
+  .service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+  }
+  .service-card:hover::before { opacity: 1; }
+
+  .service-icon {
+    width: 56px; height: 56px;
+    background: rgba(13,110,79,0.08);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px; margin-bottom: 24px;
+  }
+  .service-card h3 {
+    font-size: 19px; font-weight: 600; margin-bottom: 12px;
+    color: var(--charcoal);
+  }
+  .service-card p {
+    font-size: 14px; color: var(--gray); line-height: 1.7;
+  }
+
+  /* ---- HOW TO ORDER ---- */
+  .how-section { background: var(--emerald); padding: 100px 5%; }
+  .how-section .section-tag { color: var(--gold-light); }
+  .how-section .section-title { color: white; }
+  .how-section .section-subtitle { color: rgba(255,255,255,0.7); }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 32px;
+  }
+
+  .step-card { text-align: center; }
+  .step-num-big {
+    width: 72px; height: 72px;
+    background: rgba(255,255,255,0.1);
+    border: 1.5px solid rgba(255,255,255,0.2);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px; font-weight: 700; color: var(--gold-light);
+    margin: 0 auto 20px;
+  }
+  .step-card h3 {
+    font-size: 17px; font-weight: 600; color: white; margin-bottom: 10px;
+  }
+  .step-card p { font-size: 14px; color: rgba(255,255,255,0.65); line-height: 1.7; }
+
+  .step-arrow {
+    display: flex; align-items: center; justify-content: center;
+    padding-top: 36px; color: rgba(255,255,255,0.3); font-size: 28px;
+  }
+
+  /* ---- WHY US ---- */
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px; align-items: center;
+  }
+  .why-text {}
+  .why-tag { display: block; font-size: 11px; font-weight: 600; color: var(--emerald);
+    letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 16px; }
+  .why-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 3.5vw, 50px); font-weight: 600;
+    line-height: 1.1; color: var(--charcoal); margin-bottom: 24px;
+  }
+  .why-desc { font-size: 16px; color: var(--gray); line-height: 1.8; margin-bottom: 40px; }
+
+  .why-features { display: flex; flex-direction: column; gap: 20px; }
+  .why-feature {
+    display: flex; gap: 16px; align-items: flex-start;
+  }
+  .why-feature-icon {
+    width: 40px; height: 40px; min-width: 40px;
+    background: rgba(13,110,79,0.08); border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .why-feature-text h4 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+  .why-feature-text p { font-size: 13px; color: var(--gray); line-height: 1.6; }
+
+  .why-visual {
+    position: relative;
+  }
+  .why-img-wrap {
+    border-radius: 24px; overflow: hidden;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.15);
+    height: 520px;
+  }
+  .why-img-wrap img {
+    width: 100%; height: 100%; object-fit: cover;
+  }
+  .why-badge-float {
+    position: absolute; bottom: -20px; left: -20px;
+    background: white; border-radius: 16px; padding: 20px 24px;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.12);
+    border: 1px solid var(--border);
+  }
+  .why-badge-float-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 40px; font-weight: 700; color: var(--emerald); line-height: 1;
+  }
+  .why-badge-float-text {
+    font-size: 12px; color: var(--gray); text-transform: uppercase;
+    letter-spacing: 1px; margin-top: 4px;
+  }
+
+  /* ---- CTA ---- */
+  .cta-section {
+    background: linear-gradient(135deg, var(--charcoal) 0%, #2d2d2d 100%);
+    padding: 100px 5%; text-align: center; position: relative; overflow: hidden;
+  }
+  .cta-pattern {
+    position: absolute; inset: 0; opacity: 0.05;
+    background-image: radial-gradient(circle, #fff 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  .cta-content { position: relative; z-index: 1; max-width: 600px; margin: 0 auto; }
+  .cta-tag { font-size: 11px; font-weight: 600; color: var(--gold-light);
+    letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 20px; display: block; }
+  .cta-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(38px, 5vw, 60px); font-weight: 600; color: white;
+    line-height: 1.1; margin-bottom: 20px;
+  }
+  .cta-sub { font-size: 16px; color: rgba(255,255,255,0.6); margin-bottom: 40px; line-height: 1.7; }
+  .cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+  .btn-wa {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: #25D366; color: white;
+    padding: 18px 36px; border-radius: 12px;
+    text-decoration: none; font-size: 16px; font-weight: 600;
+    transition: all .25s; box-shadow: 0 8px 24px rgba(37,211,102,0.35);
+  }
+  .btn-wa:hover {
+    background: #20b859; transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(37,211,102,0.4);
+  }
+  .btn-call {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: rgba(255,255,255,0.08);
+    border: 1.5px solid rgba(255,255,255,0.2);
+    color: white;
+    padding: 18px 36px; border-radius: 12px;
+    text-decoration: none; font-size: 16px; font-weight: 600;
+    transition: all .25s;
+  }
+  .btn-call:hover {
+    background: rgba(255,255,255,0.15);
+    transform: translateY(-2px);
+  }
+
+  /* ---- CONTACT ---- */
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start;
+  }
+  .contact-info {}
+  .contact-info h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 44px; font-weight: 600; margin-bottom: 16px;
+  }
+  .contact-info p { font-size: 16px; color: var(--gray); line-height: 1.8; margin-bottom: 40px; }
+  .contact-items { display: flex; flex-direction: column; gap: 24px; }
+  .contact-item {
+    display: flex; gap: 16px; align-items: center;
+  }
+  .contact-item-icon {
+    width: 48px; height: 48px; min-width: 48px;
+    background: rgba(13,110,79,0.08);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center; font-size: 20px;
+  }
+  .contact-item-label { font-size: 12px; color: var(--gray); text-transform: uppercase; letter-spacing: 1px; }
+  .contact-item-value { font-size: 16px; font-weight: 600; color: var(--charcoal); margin-top: 2px; }
+  .contact-item-value a { color: inherit; text-decoration: none; }
+  .contact-item-value a:hover { color: var(--emerald); }
+
+  .hours-card {
+    background: white; border-radius: 20px; padding: 36px;
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.06);
+  }
+  .hours-card h3 {
+    font-size: 18px; font-weight: 600; margin-bottom: 24px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .hours-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 0; border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .hours-row:last-child { border-bottom: none; }
+  .hours-day { color: var(--gray); }
+  .hours-time { font-weight: 600; color: var(--charcoal); }
+  .hours-badge {
+    display: inline-block; background: rgba(13,110,79,0.1);
+    color: var(--emerald); border-radius: 50px;
+    padding: 4px 12px; font-size: 11px; font-weight: 700;
+    letter-spacing: 1px; text-transform: uppercase;
+  }
+
+  /* ---- FOOTER ---- */
+  footer {
+    background: var(--charcoal); padding: 64px 5% 32px; color: rgba(255,255,255,0.6);
+  }
+  .footer-top {
+    display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px;
+    padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .footer-brand p { font-size: 14px; line-height: 1.8; margin-top: 16px; max-width: 300px; }
+  .footer-nav h4, .footer-contact-f h4 {
+    color: white; font-size: 14px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 1.5px;
+    margin-bottom: 20px;
+  }
+  .footer-nav ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-nav a {
+    color: rgba(255,255,255,0.5); text-decoration: none; font-size: 14px;
+    transition: color .2s;
+  }
+  .footer-nav a:hover { color: var(--gold-light); }
+  .footer-contact-f p { font-size: 14px; line-height: 1.9; }
+  .footer-contact-f a { color: rgba(255,255,255,0.5); text-decoration: none; }
+  .footer-contact-f a:hover { color: var(--gold-light); }
+  .footer-bottom {
+    padding-top: 28px; display: flex; justify-content: space-between;
+    align-items: center; font-size: 13px; flex-wrap: wrap; gap: 12px;
+  }
+  .footer-bottom span { color: rgba(255,255,255,0.35); }
+  .footer-bottom-logo { color: white; font-family: 'Cormorant Garamond', serif; font-size: 16px; }
+
+  /* ---- ANIMATIONS ---- */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeLeft {
+    from { opacity: 0; transform: translate(40px, -50%); }
+    to { opacity: 1; transform: translate(0, -50%); }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(32px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* ---- MOBILE ---- */
+  @media (max-width: 900px) {
+    .hero-visual { display: none; }
+    .why-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    .footer-top { grid-template-columns: 1fr; gap: 32px; }
+    .nav-links { display: none; }
+    .hero h1 { font-size: 44px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/message/I55W47R27SKJP1" target="_blank" class="whatsapp-float" title="Order on WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">MP</div>
+    <div class="nav-logo-text">
+      <span>Model Pharma</span>
+      <span>24/7 Pharmacy</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#how-to-order">How to Order</a></li>
+    <li><a href="#about">About Us</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="https://wa.me/message/I55W47R27SKJP1" target="_blank" class="nav-cta">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Order on WhatsApp
+  </a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <div class="hero-badge-dot"></div>
+      Open 24 Hours · 7 Days a Week
+    </div>
+    <h1>Your <em>Trusted</em><br>Pharmacy,<br>Always Near.</h1>
+    <p>Order medicines online with your prescription via WhatsApp. Fast delivery, genuine medicines, and expert care — from Model Pharma.</p>
+    <div class="hero-actions">
+      <a href="https://wa.me/message/I55W47R27SKJP1" target="_blank" class="btn-primary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Order via WhatsApp
+      </a>
+      <a href="tel:01862864939" class="btn-secondary">
+        📞 Call Us Now
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-number">24/7</div>
+        <div class="hero-stat-label">Always Open</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-number">1000+</div>
+        <div class="hero-stat-label">Medicines Available</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-number">100%</div>
+        <div class="hero-stat-label">Genuine Products</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order card -->
+  <div class="hero-visual">
+    <div class="hero-card">
+      <div class="hero-card-header">
+        <div class="hero-card-icon">💊</div>
+        <div>
+          <div class="hero-card-title">Online Order Process</div>
+          <div class="hero-card-sub">Simple & Fast — via WhatsApp</div>
+        </div>
+      </div>
+      <div class="hero-card-step">
+        <div class="step-num">1</div>
+        <div class="step-text"><strong>Send Your Prescription</strong>Photo or scan your doctor's prescription on WhatsApp.</div>
+      </div>
+      <div class="hero-card-step">
+        <div class="step-num">2</div>
+        <div class="step-text"><strong>Confirm Your Order</strong>Our team verifies and confirms the medicines for you.</div>
+      </div>
+      <div class="hero-card-step">
+        <div class="step-num">3</div>
+        <div class="step-text"><strong>Receive Your Medicines</strong>Pick up in-store or get them delivered to your door.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <div class="section-header">
+    <div class="section-tag reveal">Our Services</div>
+    <h2 class="section-title reveal reveal-delay-1">Everything You Need,<br>All in One Place</h2>
+    <p class="section-subtitle reveal reveal-delay-2">From prescription medicines to baby care products — Model Pharma has you covered around the clock.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon">💊</div>
+      <h3>Prescription Medicines</h3>
+      <p>We stock a vast range of prescription medicines. Send your prescription via WhatsApp and get your medicines quickly and accurately.</p>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-icon">🧴</div>
+      <h3>OTC & Healthcare Products</h3>
+      <p>Vitamins, supplements, skincare, personal hygiene — all genuine products available at our pharmacy, any time.</p>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-icon">👶</div>
+      <h3>Baby & Infant Care</h3>
+      <p>Diapers, formula milk, baby hygiene essentials and more. We carry trusted brands for your little ones.</p>
+    </div>
+    <div class="service-card reveal reveal-delay-3">
+      <div class="service-icon">📱</div>
+      <h3>WhatsApp Online Ordering</h3>
+      <p>Order anytime, anywhere. Just message us on WhatsApp with your prescription or product list and we'll handle the rest.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🕐</div>
+      <h3>24/7 Availability</h3>
+      <p>Medical needs don't follow a schedule. That's why we're open every day, every hour — including holidays and nights.</p>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-icon">✅</div>
+      <h3>Genuine Medicines Guaranteed</h3>
+      <p>Every product we stock is sourced from licensed, trusted suppliers. Your health and safety is our top priority.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO ORDER -->
+<section class="how-section" id="how-to-order">
+  <div class="section-header">
+    <div class="section-tag">Order Online</div>
+    <h2 class="section-title" style="color:white;">How to Order<br>via WhatsApp</h2>
+    <p class="section-subtitle">It takes less than 2 minutes to place your order. No app download needed.</p>
+  </div>
+  <div class="steps-grid">
+    <div class="step-card reveal">
+      <div class="step-num-big">1</div>
+      <h3>📷 Take a Photo</h3>
+      <p>Photograph or scan your doctor's prescription clearly. Make sure all details are visible.</p>
+    </div>
+    <div class="step-card reveal reveal-delay-1">
+      <div class="step-num-big">2</div>
+      <h3>💬 Send on WhatsApp</h3>
+      <p>Send the photo to our WhatsApp number. You can also type the medicine names if you don't have a prescription.</p>
+    </div>
+    <div class="step-card reveal reveal-delay-2">
+      <div class="step-num-big">3</div>
+      <h3>✅ Get Confirmation</h3>
+      <p>Our pharmacist reviews and confirms your order with pricing and availability details right away.</p>
+    </div>
+    <div class="step-card reveal reveal-delay-3">
+      <div class="step-num-big">4</div>
+      <h3>🏃 Pick Up or Delivery</h3>
+      <p>Collect your medicines from our store or arrange delivery. Payment on collection or delivery.</p>
+    </div>
+  </div>
+  <div style="text-align:center; margin-top: 56px;">
+    <a href="https://wa.me/message/I55W47R27SKJP1" target="_blank" class="btn-wa">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Start Your Order Now
+    </a>
+  </div>
+</section>
+
+<!-- ABOUT / WHY US -->
+<section class="section" id="about">
+  <div class="why-grid">
+    <div class="why-text">
+      <span class="why-tag">Why Choose Us</span>
+      <h2 class="why-title reveal">A Pharmacy You Can Always <em style="font-style:italic; color:var(--emerald);">Count On</em></h2>
+      <p class="why-desc reveal">Model Pharma has been serving patients and families with dedication and care. Located at Business Park Trade Centre, Hajiganj, Chandpur — we combine the convenience of online ordering with the trust of a well-stocked, professional pharmacy.</p>
+      <div class="why-features">
+        <div class="why-feature reveal">
+          <div class="why-feature-icon">⚡</div>
+          <div class="why-feature-text">
+            <h4>Lightning-Fast Service</h4>
+            <p>We understand urgency. Your orders are processed quickly with no unnecessary delays.</p>
+          </div>
+        </div>
+        <div class="why-feature reveal reveal-delay-1">
+          <div class="why-feature-icon">🔬</div>
+          <div class="why-feature-text">
+            <h4>Expert Pharmacists</h4>
+            <p>Our trained staff are on hand to verify prescriptions and answer your questions.</p>
+          </div>
+        </div>
+        <div class="why-feature reveal reveal-delay-2">
+          <div class="why-feature-icon">💰</div>
+          <div class="why-feature-text">
+            <h4>Honest Pricing</h4>
+            <p>Transparent, fair prices with no hidden charges. We believe healthcare should be affordable.</p>
+          </div>
+        </div>
+        <div class="why-feature reveal reveal-delay-3">
+          <div class="why-feature-icon">🛡️</div>
+          <div class="why-feature-text">
+            <h4>Privacy & Confidentiality</h4>
+            <p>Your prescriptions and health information are handled with complete discretion.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="why-visual reveal">
+      <div class="why-img-wrap">
+        <!-- Pharmacy shelf illustration using CSS -->
+        <div style="width:100%;height:100%;background:linear-gradient(160deg,#0d6e4f,#1a9e74,#0d6e4f);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:40px;">
+          <div style="font-size:80px;">🏥</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:32px;color:white;font-weight:600;text-align:center;">Model Pharma</div>
+          <div style="font-size:14px;color:rgba(255,255,255,0.7);text-align:center;letter-spacing:2px;text-transform:uppercase;">Business Park Trade Centre<br>Hajiganj, Chandpur</div>
+          <div style="margin-top:16px;background:rgba(255,255,255,0.15);border-radius:12px;padding:16px 24px;text-align:center;">
+            <div style="font-size:24px;margin-bottom:8px;">🕐</div>
+            <div style="color:white;font-weight:600;font-size:18px;">Open 24 / 7</div>
+            <div style="color:rgba(255,255,255,0.7);font-size:13px;margin-top:4px;">Every Day, Every Hour</div>
+          </div>
+        </div>
+      </div>
+      <div class="why-badge-float">
+        <div class="why-badge-float-num">24/7</div>
+        <div class="why-badge-float-text">Always Available</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-pattern"></div>
+  <div class="cta-content">
+    <span class="cta-tag">Order Now</span>
+    <h2 class="cta-title reveal">Need Medicines?<br>We're One Message Away.</h2>
+    <p class="cta-sub reveal">Send your prescription on WhatsApp right now and our pharmacist will respond promptly — day or night.</p>
+    <div class="cta-buttons reveal">
+      <a href="https://wa.me/message/I55W47R27SKJP1" target="_blank" class="btn-wa">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Order via WhatsApp
+      </a>
+      <a href="tel:01862864939" class="btn-call">
+        📞 01862864939
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <div class="contact-grid">
+    <div class="contact-info">
+      <span class="section-tag reveal">Contact Us</span>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(32px,4vw,50px);font-weight:600;line-height:1.1;margin-bottom:16px;" class="reveal">Get in Touch<br>With Us</h2>
+      <p style="font-size:16px;color:var(--gray);line-height:1.8;margin-bottom:40px;" class="reveal">Whether you have a question, need help with an order, or want to check medicine availability — we're here for you.</p>
+      <div class="contact-items">
+        <div class="contact-item reveal">
+          <div class="contact-item-icon">📞</div>
+          <div>
+            <div class="contact-item-label">Phone</div>
+            <div class="contact-item-value"><a href="tel:01862864939">01862864939</a></div>
+          </div>
+        </div>
+        <div class="contact-item reveal reveal-delay-1">
+          <div class="contact-item-icon">💬</div>
+          <div>
+            <div class="contact-item-label">WhatsApp Order</div>
+            <div class="contact-item-value"><a href="https://wa.me/message/I55W47R27SKJP1" target="_blank">Send Prescription on WhatsApp →</a></div>
+          </div>
+        </div>
+        <div class="contact-item reveal reveal-delay-2">
+          <div class="contact-item-icon">📍</div>
+          <div>
+            <div class="contact-item-label">Location</div>
+            <div class="contact-item-value">Business Park Trade Centre,<br>Hajiganj, Chandpur</div>
+          </div>
+        </div>
+        <div class="contact-item reveal reveal-delay-3">
+          <div class="contact-item-icon">✉️</div>
+          <div>
+            <div class="contact-item-label">Email</div>
+            <div class="contact-item-value"><a href="mailto:modelhospital22@gmail.com">modelhospital22@gmail.com</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hours-card reveal">
+      <h3>🕐 Opening Hours</h3>
+      <div class="hours-row">
+        <span class="hours-day">Monday</span>
+        <span class="hours-time">Open 24 Hours <span class="hours-badge">24/7</span></span>
+      </div>
+      <div class="hours-row">
+        <span class="hours-day">Tuesday</span>
+        <span class="hours-time">Open 24 Hours</span>
+      </div>
+      <div class="hours-row">
+        <span class="hours-day">Wednesday</span>
+        <span class="hours-time">Open 24 Hours</span>
+      </div>
+      <div class="hours-row">
+        <span class="hours-day">Thursday</span>
+        <span class="hours-time">Open 24 Hours</span>
+      </div>
+      <div class="hours-row">
+        <span class="hours-day">Friday</span>
+        <span class="hours-time">Open 24 Hours</span>
+      </div>
+      <div class="hours-row">
+        <span class="hours-day">Saturday</span>
+        <span class="hours-time">Open 24 Hours</span>
+      </div>
+      <div class="hours-row">
+        <span class="hours-day">Sunday</span>
+        <span class="hours-time">Open 24 Hours</span>
+      </div>
+      <div style="margin-top:28px;background:rgba(13,110,79,0.06);border-radius:12px;padding:20px;border:1px dashed rgba(13,110,79,0.2);">
+        <div style="font-size:13px;color:var(--emerald);font-weight:600;margin-bottom:6px;">🚨 Emergency Orders</div>
+        <div style="font-size:13px;color:var(--gray);line-height:1.6;">For urgent medicine needs at any hour, WhatsApp or call us immediately. We are always available.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div style="width:40px;height:40px;background:var(--emerald);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;color:white;font-size:16px;font-weight:700;">MP</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:22px;color:white;font-weight:600;">Model Pharma</div>
+      </div>
+      <p>Your trusted neighbourhood pharmacy serving the community with genuine medicines, professional care, and round-the-clock availability.</p>
+    </div>
+    <div class="footer-nav">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#how-to-order">How to Order</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-contact-f">
+      <h4>Contact</h4>
+      <p>
+        📞 <a href="tel:01862864939">01862864939</a><br><br>
+        💬 <a href="https://wa.me/message/I55W47R27SKJP1" target="_blank">WhatsApp Order</a><br><br>
+        📍 Business Park Trade Centre,<br>Hajiganj, Chandpur<br><br>
+        ✉️ <a href="mailto:modelhospital22@gmail.com">modelhospital22@gmail.com</a>
+      </p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Model Pharma. All rights reserved.</span>
+    <span class="footer-bottom-logo">Model Pharma — Trusted Care, Always.</span>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
